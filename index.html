@@ -642,7 +642,7 @@
             <a href="https://www.95fmsume.com.br/" target="_blank" rel="noopener">95 FM Sumé<small>Ao vivo</small></a>
             <audio id="radioAudio2" preload="none" src="https://8101.brasilstream.com.br/stream"></audio>
         </div>
-        <div class="radio-player" style="position:static;padding:5px 12px 5px 5px;gap:8px;"><span class="ricardo-play" id="ricardoPlay" title="Ouvir a Rádio RicardoTec ao vivo" aria-label="Ouvir a Rádio RicardoTec ao vivo"><span class="ricardo-play-icon"><i class="fa-solid fa-play" id="ricardoIcon"></i></span></span><img class="ricardo-selo" src="selo.png" alt="Selo Ricardo Tec"><a href="https://ws-oxoe8ppr.streamrepeater.com/on-air/SfAe1qclqSy1aC0DPZIK7VQ8QTDEC2ou" target="_blank" rel="noopener">Rádio RicardoTec<small>AO VIVO</small></a>
+        <div class="radio-player" style="position:static;padding:5px 12px 5px 5px;gap:8px;"><span class="ricardo-play" id="ricardoPlay" title="Ouvir a Rádio RicardoTec ao vivo" aria-label="Ouvir a Rádio RicardoTec ao vivo"><span class="ricardo-play-icon"><i class="fa-solid fa-play" id="ricardoIcon"></i></span></span><img class="ricardo-selo" src="selo.png" alt="Selo Ricardo Tec"><span style="color:#dff4ff;font-weight:700;font-size:.92rem;line-height:1.25">Rádio RicardoTec<small>AO VIVO</small></span>
 <audio id="ricardoAudio" preload="none" src="https://streamrepeater.com/radio/ws-oxoe8ppr/estacao-de-radio"></audio>
             
         </div>​​
@@ -660,7 +660,7 @@ function setup(btnId,iconId,audioId,name){
                 audio.addEventListener('playing',function(){audio._tentativas=0;});audio.addEventListener('error',function(){if(icon.className.indexOf('fa-pause')>-1&&(audio._tentativas=(audio._tentativas||0)+1)<=3){setTimeout(function(){if(icon.className.indexOf('fa-pause')>-1){audio.load();audio.play();}},2000*audio._tentativas);}else{icon.className='fa-solid fa-play';}});
             }
             setup('radioBtn','radioIcon','radioAudio','Inspira FM');
-            setup('radioBtn2','radioIcon2','radioAudio2','95 FM Sumé');setup('ricardoPlay','ricardoIcon','ricardoAudio','Rádio RicardoTec');
+            setup('radioBtn2','radioIcon2','radioAudio2','95 FM Sumé');setup('ricardoPlay','ricardoIcon','ricardoAudio','Rádio RicardoTec');var rAudio=document.getElementById('ricardoAudio'),rIcon2=document.getElementById('ricardoIcon'),rBtn2=document.getElementById('ricardoPlay');function rTocar(){if(rAudio.paused){document.querySelectorAll('audio').forEach(function(a){if(a!==rAudio&&!a.paused)a.pause();});document.querySelectorAll('.radio-btn i').forEach(function(i){i.className='fa-solid fa-play';});rAudio.play();rIcon2.className='fa-solid fa-pause';rBtn2.setAttribute('aria-label','Pausar a Rádio RicardoTec');}}var rAuto=rAudio.play();if(rAuto&&rAuto.catch){rAuto.then(function(){rIcon2.className='fa-solid fa-pause';rBtn2.setAttribute('aria-label','Pausar a Rádio RicardoTec');}).catch(function(){var rPrimeiro=function(e){if(e.target&&e.target.closest&&e.target.closest('#ricardoPlay,.radio-btn'))return;document.removeEventListener('pointerdown',rPrimeiro);document.removeEventListener('keydown',rPrimeiro);rTocar();};document.addEventListener('pointerdown',rPrimeiro);document.addEventListener('keydown',rPrimeiro);});}
         })();
     </script>
 
